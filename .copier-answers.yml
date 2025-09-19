@@ -1,0 +1,18 @@
+# Changes here will be overwritten by Copier; NEVER EDIT MANUALLY
+_commit: v1.1.0
+_src_path: https://github.com/napari/napari-plugin-template
+display_name: Cftloader
+email: eli.white@emitimaging.com
+full_name: Eli White
+github_repository_url: https://github.com/eliwhite/napari-cftloader
+github_username_or_organization: eliwhite
+include_reader_plugin: true
+include_sample_data_plugin: false
+include_widget_plugin: true
+include_writer_plugin: true
+install_dependabot: true
+install_precommit: true
+license: BSD-3
+module_name: napari_cftloader
+plugin_name: napari-cftloader
+short_description: Plugin that allows loading Xerra CFT studies into Napari.
