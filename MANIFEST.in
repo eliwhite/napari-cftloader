@@ -1,5 +1,6 @@
 include LICENSE
 include README.md
+include src/napari_cftloader/fire.lut
 
 recursive-exclude * __pycache__
 recursive-exclude * *.py[co]

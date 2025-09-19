@@ -1,5 +1,6 @@
 name: napari-cftloader
-display_name: Cftloader
+display_name: CFT Dataset Loader
+schema_version: 0.1.0
 # use 'hidden' to remove plugin from napari hub search results
 visibility: public
 # see https://napari.org/stable/plugins/technical_references/manifest.html#fields for valid categories
@@ -8,43 +9,27 @@ contributions:
   commands:
     - id: napari-cftloader.get_reader
       python_name: napari_cftloader._reader:napari_get_reader
-      title: Open data with Cftloader
+      title: Open data with CFT Loader
     - id: napari-cftloader.write_multiple
       python_name: napari_cftloader._writer:write_multiple
-      title: Save multi-layer data with Cftloader
+      title: Save multi-layer data with CFT Loader
     - id: napari-cftloader.write_single_image
       python_name: napari_cftloader._writer:write_single_image
-      title: Save image data with Cftloader
-    - id: napari-cftloader.make_container_widget
-      python_name: napari_cftloader:ImageThreshold
-      title: Make threshold Container widget
-    - id: napari-cftloader.make_magic_widget
-      python_name: napari_cftloader:threshold_magic_widget
-      title: Make threshold magic widget
-    - id: napari-cftloader.make_function_widget
-      python_name: napari_cftloader:threshold_autogenerate_widget
-      title: Make threshold function widget
-    - id: napari-cftloader.make_qwidget
-      python_name: napari_cftloader:ExampleQWidget
-      title: Make example QWidget
+      title: Save image data with CFT Loader
+    - id: napari-cftloader.make_cft_widget
+      python_name: napari_cftloader:create_cft_widget
+      title: Make CFT Dataset Loader widget
   readers:
     - command: napari-cftloader.get_reader
-      accepts_directories: false
-      filename_patterns: ['*.npy']
+      accepts_directories: true
+      filename_patterns: ['*/study_detail.json', '*.png', '*.jpg', '*.jpeg', '*.jxl', '*.jls']
   writers:
     - command: napari-cftloader.write_multiple
       layer_types: ['image*','labels*']
-      filename_extensions: []
+      filename_extensions: ['.png', '.jpg', '.jpeg', '.jxl', '.jls', '.npy']
     - command: napari-cftloader.write_single_image
       layer_types: ['image']
-      filename_extensions: ['.npy']
+      filename_extensions: ['.png', '.jpg', '.jpeg', '.jxl', '.jls', '.npy']
   widgets:
-    - command: napari-cftloader.make_container_widget
-      display_name: Container Threshold
-    - command: napari-cftloader.make_magic_widget
-      display_name: Magic Threshold
-    - command: napari-cftloader.make_function_widget
-      autogenerate: true
-      display_name: Autogenerate Threshold
-    - command: napari-cftloader.make_qwidget
-      display_name: Example QWidget
+    - command: napari-cftloader.make_cft_widget
+      display_name: CFT Dataset Loader
